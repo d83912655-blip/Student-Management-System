@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../theme/theme_controller.dart';
 import '../login_screen.dart';
 import 'manage_courses.dart';
 import 'manage_students.dart';
@@ -17,7 +16,6 @@ class AdminDashboard extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Admin Dashboard'),
         actions: [
-          const ThemeToggleButton(),
           IconButton(
             tooltip: 'Logout',
             icon: const Icon(Icons.logout_rounded),
@@ -32,33 +30,39 @@ class AdminDashboard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         children: [
           Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [cs.primary, cs.tertiary],
-              ),
-              borderRadius: BorderRadius.circular(20),
+              color: cs.primary,
+              borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
               children: [
-                const Icon(Icons.waving_hand_rounded,
-                    color: Colors.white, size: 32),
-                const SizedBox(width: 14),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(Icons.shield_rounded,
+                      color: Colors.white, size: 24),
+                ),
+                const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Welcome, Admin',
-                          style: GoogleFonts.poppins(
+                      Text('Admin Control',
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 20,
-                            fontWeight: FontWeight.w700,
+                            fontWeight: FontWeight.w800,
                             color: Colors.white,
                           )),
                       Text(
-                        'Manage students, courses & assignments',
-                        style: GoogleFonts.poppins(
+                        'System Status: Online',
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
-                          color: Colors.white.withValues(alpha: 0.85),
+                          fontWeight: FontWeight.w500,
+                          color: Colors.white.withValues(alpha: 0.8),
                         ),
                       ),
                     ],
@@ -67,18 +71,18 @@ class AdminDashboard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 24),
           GridView.count(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             crossAxisCount: 2,
-            crossAxisSpacing: 14,
-            mainAxisSpacing: 14,
+            crossAxisSpacing: 16,
+            mainAxisSpacing: 16,
             children: [
               _Tile(
                 icon: Icons.person_add_alt_1_rounded,
-                label: 'Register Student',
-                color: const Color(0xFF10B981),
+                label: 'Add Student',
+                color: cs.primary,
                 onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -86,26 +90,26 @@ class AdminDashboard extends StatelessWidget {
               ),
               _Tile(
                 icon: Icons.groups_2_rounded,
-                label: 'Manage Students',
-                color: const Color(0xFF4F46E5),
+                label: 'Student Directory',
+                color: cs.secondary,
                 onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
                         builder: (_) => const ManageStudentsScreen())),
               ),
               _Tile(
-                icon: Icons.menu_book_rounded,
-                label: 'Manage Courses',
-                color: const Color(0xFFF97316),
+                icon: Icons.auto_stories_rounded,
+                label: 'Course Catalog',
+                color: Colors.teal,
                 onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
                         builder: (_) => const ManageCoursesScreen())),
               ),
               _Tile(
-                icon: Icons.assignment_ind_rounded,
-                label: 'Assign Courses',
-                color: const Color(0xFF14B8A6),
+                icon: Icons.assignment_rounded,
+                label: 'Enrollments',
+                color: Colors.indigo,
                 onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -134,43 +138,28 @@ class _Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      elevation: 0,
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(icon, size: 30, color: color),
-              ),
-              const SizedBox(height: 16),
+              Icon(icon, size: 32, color: color),
+              const Spacer(),
               Text(label,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.5,
                   )),
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  Text('Open',
-                      style: GoogleFonts.poppins(
-                        fontSize: 12,
-                        color: color,
-                        fontWeight: FontWeight.w500,
-                      )),
-                  const SizedBox(width: 4),
-                  Icon(Icons.arrow_forward_rounded,
-                      size: 14, color: color),
-                ],
-              ),
             ],
           ),
         ),

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../db/database_helper.dart';
 import '../../models/course.dart';
 import '../../models/student.dart';
-import '../../theme/theme_controller.dart';
 import '../login_screen.dart';
 import 'profile_screen.dart';
 import 'select_courses.dart';
@@ -46,7 +46,6 @@ class _StudentDashboardState extends State<StudentDashboard> {
       appBar: AppBar(
         title: const Text('Student Dashboard'),
         actions: [
-          const ThemeToggleButton(),
           IconButton(
             tooltip: 'Logout',
             icon: const Icon(Icons.logout_rounded),
@@ -64,42 +63,48 @@ class _StudentDashboardState extends State<StudentDashboard> {
                 padding: const EdgeInsets.all(16),
                 children: [
                   Card(
+                    elevation: 0,
+                    color: Theme.of(context).colorScheme.primary,
                     child: Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(24),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              CircleAvatar(
-                                radius: 28,
-                                child: Text(
-                                  s.name.isEmpty ? '?' : s.name[0].toUpperCase(),
-                                  style: const TextStyle(fontSize: 22),
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(s.name,
-                                        style: Theme.of(context).textTheme.titleLarge),
-                                    Text(s.email,
-                                        style: Theme.of(context).textTheme.bodyMedium),
-                                  ],
-                                ),
-                              ),
-                            ],
+                          CircleAvatar(
+                            radius: 40,
+                            backgroundColor: Colors.white.withValues(alpha: 0.2),
+                            child: Text(
+                              s.name.isEmpty ? '?' : s.name[0].toUpperCase(),
+                              style: const TextStyle(
+                                  fontSize: 32,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold),
+                            ),
                           ),
-                          const Divider(height: 24),
-                          _row(Icons.phone, s.phone),
-                          const SizedBox(height: 6),
-                          _row(Icons.home, s.address),
+                          const SizedBox(height: 16),
+                          Text(
+                            s.name,
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            s.email,
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 14,
+                              color: Colors.white.withValues(alpha: 0.8),
+                            ),
+                          ),
                         ],
                       ),
                     ),
                   ),
+                  const SizedBox(height: 24),
+                  _row(Icons.phone_rounded, s.phone),
+                  const Divider(height: 32),
+                  _row(Icons.location_on_rounded, s.address),
                   const SizedBox(height: 12),
                   Row(
                     children: [
@@ -143,16 +148,40 @@ class _StudentDashboardState extends State<StudentDashboard> {
                   if (_courses.isEmpty)
                     const Card(
                       child: Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Text('Not enrolled in any courses yet.'),
+                        padding: EdgeInsets.all(20),
+                        child: Center(
+                          child: Text(
+                            'Not enrolled in any courses yet.',
+                            style: TextStyle(fontStyle: FontStyle.italic),
+                          ),
+                        ),
                       ),
                     )
                   else
                     ..._courses.map((c) => Card(
+                          elevation: 2,
+                          margin: const EdgeInsets.only(bottom: 12),
                           child: ListTile(
-                            leading: const Icon(Icons.menu_book),
-                            title: Text('${c.code} — ${c.title}'),
-                            subtitle: Text('${c.credits} credits'),
+                            contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 8),
+                            leading: Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .primary
+                                    .withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Icon(Icons.menu_book_rounded,
+                                  color: Theme.of(context).colorScheme.primary),
+                            ),
+                            title: Text(
+                              '${c.code} — ${c.title}',
+                              style: const TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            subtitle: Text('${c.credits} Credits'),
+                            trailing: const Icon(Icons.chevron_right_rounded),
                           ),
                         )),
                 ],
@@ -162,12 +191,24 @@ class _StudentDashboardState extends State<StudentDashboard> {
   }
 
   Widget _row(IconData icon, String text) {
-    return Row(
-      children: [
-        Icon(icon, size: 18, color: Colors.black54),
-        const SizedBox(width: 8),
-        Expanded(child: Text(text.isEmpty ? '—' : text)),
-      ],
+    final cs = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Row(
+        children: [
+          Icon(icon, size: 20, color: cs.primary),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              text.isEmpty ? 'Not Provided' : text,
+              style: GoogleFonts.plusJakartaSans(
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

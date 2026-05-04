@@ -134,27 +134,46 @@ class _ManageCoursesScreenState extends State<ManageCoursesScreen> {
           }
           final list = snap.data ?? [];
           if (list.isEmpty) return const Center(child: Text('No courses yet.'));
-          return ListView.separated(
+          return ListView.builder(
+            padding: const EdgeInsets.all(16),
             itemCount: list.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
             itemBuilder: (_, i) {
               final c = list[i];
-              return ListTile(
-                leading: CircleAvatar(child: Text(c.code.substring(0, 2))),
-                title: Text('${c.code} — ${c.title}'),
-                subtitle: Text('${c.credits} credits'),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.edit),
-                      onPressed: () => _showCourseDialog(existing: c),
+              return Card(
+                elevation: 2,
+                margin: const EdgeInsets.only(bottom: 12),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  leading: CircleAvatar(
+                    backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                    child: Text(
+                      c.code.substring(0, 2),
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.delete, color: Colors.red),
-                      onPressed: () => _confirmDelete(c),
-                    ),
-                  ],
+                  ),
+                  title: Text(
+                    '${c.code} — ${c.title}',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text('${c.credits} Credits'),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        icon: const Icon(Icons.edit_outlined),
+                        onPressed: () => _showCourseDialog(existing: c),
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline_rounded),
+                        onPressed: () => _confirmDelete(c),
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ],
+                  ),
                 ),
               );
             },

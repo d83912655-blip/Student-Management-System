@@ -56,24 +56,36 @@ class _AssignCoursesScreenState extends State<AssignCoursesScreen> {
           ? const Center(child: CircularProgressIndicator())
           : _all.isEmpty
               ? const Center(child: Text('No courses available. Add courses first.'))
-              : ListView(
-                  children: _all.map((c) {
+              : ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: _all.length,
+                  itemBuilder: (context, i) {
+                    final c = _all[i];
                     final checked = _selected.contains(c.id);
-                    return CheckboxListTile(
-                      value: checked,
-                      title: Text('${c.code} — ${c.title}'),
-                      subtitle: Text('${c.credits} credits'),
-                      onChanged: (v) {
-                        setState(() {
-                          if (v == true) {
-                            _selected.add(c.id!);
-                          } else {
-                            _selected.remove(c.id!);
-                          }
-                        });
-                      },
+                    return Card(
+                      elevation: checked ? 4 : 0,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      color: checked
+                          ? Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.3)
+                          : Theme.of(context).colorScheme.surface,
+                      child: CheckboxListTile(
+                        value: checked,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                        title: Text('${c.code} — ${c.title}',
+                            style: const TextStyle(fontWeight: FontWeight.bold)),
+                        subtitle: Text('${c.credits} Credits'),
+                        onChanged: (v) {
+                          setState(() {
+                            if (v == true) {
+                              _selected.add(c.id!);
+                            } else {
+                              _selected.remove(c.id!);
+                            }
+                          });
+                        },
+                      ),
                     );
-                  }).toList(),
+                  },
                 ),
     );
   }

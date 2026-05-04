@@ -82,46 +82,61 @@ class _ManageStudentsScreenState extends State<ManageStudentsScreen> {
           }
           return RefreshIndicator(
             onRefresh: () async => _reload(),
-            child: ListView.separated(
+            child: ListView.builder(
+              padding: const EdgeInsets.all(16),
               itemCount: list.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
               itemBuilder: (_, i) {
                 final s = list[i];
-                return ListTile(
-                  leading: CircleAvatar(child: Text(s.name.isEmpty ? '?' : s.name[0].toUpperCase())),
-                  title: Text(s.name),
-                  subtitle: Text('${s.email}\n${s.phone}'),
-                  isThreeLine: true,
-                  trailing: widget.assignMode
-                      ? const Icon(Icons.chevron_right)
-                      : Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              tooltip: 'Assign courses',
-                              icon: const Icon(Icons.assignment),
-                              onPressed: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => AssignCoursesScreen(student: s),
-                                ),
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: 'Delete',
-                              icon: const Icon(Icons.delete, color: Colors.red),
-                              onPressed: () => _confirmDelete(s),
-                            ),
-                          ],
+                return Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    leading: CircleAvatar(
+                      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                      child: Text(
+                        s.name.isEmpty ? '?' : s.name[0].toUpperCase(),
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onPrimaryContainer,
+                          fontWeight: FontWeight.bold,
                         ),
-                  onTap: widget.assignMode
-                      ? () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => AssignCoursesScreen(student: s),
-                            ),
-                          )
-                      : null,
+                      ),
+                    ),
+                    title: Text(s.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+                    subtitle: Text('${s.email}\n${s.phone}'),
+                    isThreeLine: true,
+                    trailing: widget.assignMode
+                        ? const Icon(Icons.chevron_right_rounded)
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                tooltip: 'Assign',
+                                icon: const Icon(Icons.assignment_rounded),
+                                onPressed: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => AssignCoursesScreen(student: s),
+                                  ),
+                                ),
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                              IconButton(
+                                tooltip: 'Delete',
+                                icon: const Icon(Icons.delete_outline_rounded),
+                                onPressed: () => _confirmDelete(s),
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ],
+                          ),
+                    onTap: widget.assignMode
+                        ? () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => AssignCoursesScreen(student: s),
+                              ),
+                            )
+                        : null,
+                  ),
                 );
               },
             ),

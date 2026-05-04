@@ -3,7 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../db/database_helper.dart';
 import '../../models/student.dart';
-import '../../theme/theme_controller.dart';
 
 class RegisterStudentScreen extends StatefulWidget {
   const RegisterStudentScreen({super.key});
@@ -65,7 +64,6 @@ class _RegisterStudentScreenState extends State<RegisterStudentScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Register Student'),
-        actions: const [ThemeToggleButton()],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -77,15 +75,10 @@ class _RegisterStudentScreenState extends State<RegisterStudentScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        cs.primary.withValues(alpha: 0.15),
-                        cs.tertiary.withValues(alpha: 0.10),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(20),
+                    color: cs.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                         color: cs.outlineVariant.withValues(alpha: 0.5)),
                   ),
@@ -95,27 +88,28 @@ class _RegisterStudentScreenState extends State<RegisterStudentScreen> {
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: cs.primary,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        child: const Icon(Icons.person_add_alt_1_rounded,
+                        child: const Icon(Icons.person_add_rounded,
                             color: Colors.white, size: 28),
                       ),
-                      const SizedBox(width: 14),
+                      const SizedBox(width: 16),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('New Student',
-                                style: GoogleFonts.poppins(
+                            Text('Admission Form',
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 18,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: FontWeight.w800,
                                   color: cs.onSurface,
                                 )),
                             const SizedBox(height: 2),
                             Text(
-                              'Fill in the details below to register',
-                              style: GoogleFonts.poppins(
-                                fontSize: 12,
+                              'Create a new student profile',
+                              style: GoogleFonts.plusJakartaSans(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
                                 color: cs.onSurfaceVariant,
                               ),
                             ),
@@ -125,22 +119,22 @@ class _RegisterStudentScreenState extends State<RegisterStudentScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
-                _sectionLabel(context, 'Personal Information'),
-                const SizedBox(height: 10),
+                const SizedBox(height: 32),
+                _sectionLabel(context, 'Identity'),
+                const SizedBox(height: 12),
                 TextFormField(
                   controller: _name,
                   decoration: const InputDecoration(
                       labelText: 'Full Name',
-                      prefixIcon: Icon(Icons.person_outline_rounded)),
+                      prefixIcon: Icon(Icons.badge_rounded)),
                   validator: (v) =>
                       v == null || v.trim().isEmpty ? 'Required' : null,
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 TextFormField(
                   controller: _email,
                   decoration: const InputDecoration(
-                      labelText: 'Email',
+                      labelText: 'Email Address',
                       prefixIcon: Icon(Icons.alternate_email_rounded)),
                   keyboardType: TextInputType.emailAddress,
                   validator: (v) {
@@ -150,13 +144,13 @@ class _RegisterStudentScreenState extends State<RegisterStudentScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 TextFormField(
                   controller: _password,
                   obscureText: _obscure,
                   decoration: InputDecoration(
-                    labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock_outline_rounded),
+                    labelText: 'Access Password',
+                    prefixIcon: const Icon(Icons.key_rounded),
                     suffixIcon: IconButton(
                       tooltip: _obscure ? 'Show password' : 'Hide password',
                       icon: Icon(_obscure
@@ -169,39 +163,32 @@ class _RegisterStudentScreenState extends State<RegisterStudentScreen> {
                   validator: (v) =>
                       (v == null || v.length < 6) ? 'Min 6 characters' : null,
                 ),
-                const SizedBox(height: 20),
-                _sectionLabel(context, 'Contact Details'),
-                const SizedBox(height: 10),
+                const SizedBox(height: 32),
+                _sectionLabel(context, 'Contact'),
+                const SizedBox(height: 12),
                 TextFormField(
                   controller: _phone,
                   decoration: const InputDecoration(
-                      labelText: 'Phone',
-                      prefixIcon: Icon(Icons.phone_outlined)),
+                      labelText: 'Phone Number',
+                      prefixIcon: Icon(Icons.phone_iphone_rounded)),
                   keyboardType: TextInputType.phone,
                   validator: (v) =>
                       v == null || v.trim().isEmpty ? 'Required' : null,
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 TextFormField(
                   controller: _address,
                   decoration: const InputDecoration(
-                      labelText: 'Address',
-                      prefixIcon: Icon(Icons.home_outlined)),
+                      labelText: 'Residential Address',
+                      prefixIcon: Icon(Icons.location_on_rounded)),
                   maxLines: 2,
                   validator: (v) =>
                       v == null || v.trim().isEmpty ? 'Required' : null,
                 ),
-                const SizedBox(height: 28),
-                FilledButton.icon(
+                const SizedBox(height: 40),
+                FilledButton(
                   onPressed: _saving ? null : _save,
-                  icon: _saving
-                      ? const SizedBox(
-                          height: 18,
-                          width: 18,
-                          child: CircularProgressIndicator(
-                              strokeWidth: 2, color: Colors.white))
-                      : const Icon(Icons.check_circle_outline_rounded),
-                  label: Text(_saving ? 'Saving...' : 'Register Student'),
+                  child: Text(_saving ? 'Processing...' : 'Complete Registration'),
                 ),
               ],
             ),
@@ -214,11 +201,11 @@ class _RegisterStudentScreenState extends State<RegisterStudentScreen> {
   Widget _sectionLabel(BuildContext context, String text) {
     final cs = Theme.of(context).colorScheme;
     return Text(
-      text.toUpperCase(),
-      style: GoogleFonts.poppins(
-        fontSize: 11,
-        fontWeight: FontWeight.w700,
-        letterSpacing: 1.2,
+      text,
+      style: GoogleFonts.plusJakartaSans(
+        fontSize: 12,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 1,
         color: cs.primary,
       ),
     );

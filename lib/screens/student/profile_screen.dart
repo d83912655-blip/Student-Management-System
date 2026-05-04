@@ -49,48 +49,51 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final s = widget.student;
     return Scaffold(
-      appBar: AppBar(title: const Text('My Profile')),
+      appBar: AppBar(title: const Text('Edit Profile')),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(24),
         child: Form(
           key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _readOnly('Name', s.name, Icons.person),
-              const SizedBox(height: 12),
-              _readOnly('Email', s.email, Icons.email),
+              _readOnly('Full Name', s.name, Icons.person_rounded),
+              const SizedBox(height: 16),
+              _readOnly('Account Email', s.email, Icons.email_rounded),
+              const SizedBox(height: 32),
+              Text(
+                'CONTACT UPDATES',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.5,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _phone,
                 decoration: const InputDecoration(
-                  labelText: 'Phone',
-                  prefixIcon: Icon(Icons.phone),
+                  labelText: 'Phone Number',
+                  prefixIcon: Icon(Icons.phone_iphone_rounded),
                 ),
                 keyboardType: TextInputType.phone,
                 validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               TextFormField(
                 controller: _address,
                 decoration: const InputDecoration(
                   labelText: 'Address',
-                  prefixIcon: Icon(Icons.home),
+                  prefixIcon: Icon(Icons.location_on_rounded),
                 ),
                 maxLines: 2,
                 validator: (v) => v == null || v.trim().isEmpty ? 'Required' : null,
               ),
-              const SizedBox(height: 20),
-              FilledButton.icon(
+              const SizedBox(height: 40),
+              FilledButton(
                 onPressed: _saving ? null : _save,
-                icon: const Icon(Icons.save),
-                label: Text(_saving ? 'Saving...' : 'Save Changes'),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Note: Only phone and address can be updated.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black54, fontSize: 12),
+                child: Text(_saving ? 'Updating...' : 'Save Changes'),
               ),
             ],
           ),
@@ -107,7 +110,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         labelText: label,
         prefixIcon: Icon(icon),
         filled: true,
-        fillColor: Colors.black12.withValues(alpha: 0.04),
+        fillColor: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.1),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: 0.3)),
+        ),
       ),
     );
   }
