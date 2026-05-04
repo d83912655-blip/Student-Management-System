@@ -1,39 +1,64 @@
-# student_registration_app
+# Student Management System
 
-A new Flutter project.
+A comprehensive cross-platform Flutter application designed to manage student registrations, courses, and enrollments using a local SQLite database. This project supports Android, iOS, Windows, macOS, and Linux.
 
-## Getting Started
+## 🚀 Key Features
 
-This project is a starting point for a Flutter application.
+- **Multi-Role Authentication**: Dedicated login systems for both Students and Administrators.
+- **Student Management**: Full CRUD (Create, Read, Update, Delete) operations for student profiles.
+- **Course Catalog**: Administrators can manage a list of available courses with credit systems.
+- **Enrollment System**: Flexible enrollment management allowing students to register for or drop courses.
+- **Secure Storage**: Passwords are securely hashed using SHA-256 before being stored in the database.
+- **Cross-Platform Support**: Optimized for both Mobile (SQLite) and Desktop (SQLite FFI) environments.
+- **Modern UI**: Built with Material 3, custom theming, and the Plus Jakarta Sans font.
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠️ Tech Stack
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Framework**: [Flutter](https://flutter.dev)
+- **Database**: [sqflite](https://pub.dev/packages/sqflite) (Mobile) & [sqflite_common_ffi](https://pub.dev/packages/sqflite_common_ffi) (Desktop)
+- **Icons & Fonts**: [Google Fonts](https://pub.dev/packages/google_fonts)
+- **Security**: [crypto](https://pub.dev/packages/crypto) (SHA-256 hashing)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📁 Project Structure
 
-## Brief Report
+```text
+lib/
+├── db/              # Database helper and schema management
+├── models/          # Data models (Student, Course)
+├── screens/         # UI screens (Login, Dashboards, CRUD)
+├── theme/           # App theme and styling
+└── main.dart        # Entry point
+```
 
-This project implements a local Student Management System using SQLite.
+## ⚙️ Setup & Installation
 
-- **Purpose:** Manage students, courses, and enrollments in a Flutter app.
-- **DB manager:** `DatabaseHelper` handles DB init, schema creation, CRUD, auth, and enrollments.
-- **Schema:** `students` (id, name, email unique, password hashed, phone, address), `courses` (id, code unique, title, credits), `enrollments` (student_id, course_id, unique pair, foreign keys with cascade), `admins` (seeded admin user).
-- **Security:** Passwords are hashed with SHA-256 (consider upgrading to salted bcrypt/Argon2).
-- **Features:** Student & course CRUD, enrollment management, student/admin login, seeded sample data.
+1.  **Clone the repository**:
+    ```bash
+    git clone <repository-url>
+    ```
 
-## Working Project Explanation
+2.  **Install dependencies**:
+    ```bash
+    flutter pub get
+    ```
 
-- **Entry point:** `lib/main.dart` boots the app, applies theme from `ThemeController`, and shows `LoginScreen`.
-- **Login flow:** `LoginScreen` lets user select Student or Admin; calls `DatabaseHelper.loginStudent()` or `loginAdmin()` and navigates to `StudentDashboard` or `AdminDashboard` on success.
-- **Database location:** On desktop the DB file is stored in the application documents directory as `student_management.db`; on mobile it uses the default `getDatabasesPath()`.
-- **How UI talks to DB:** UI screens call `DatabaseHelper.instance` methods directly to perform queries and updates (create student, list courses, enrollments, etc.).
-- **Notes & next steps:** Add stronger password hashing (bcrypt/Argon2), implement `onUpgrade` migrations, add input validation and unit tests for DB operations.
+3.  **Run the application**:
+    ```bash
+    flutter run
+    ```
 
----
+### Desktop Requirements (Windows/Linux/macOS)
+The app uses `sqlite3` via FFI. Ensure that the SQLite library is available on your system if you are running on Desktop.
 
-If you want, I can implement stronger password hashing, add migration scaffolding, or add tests—tell me which.
+## 🔐 Default Admin Credentials
+
+For testing purposes, a default administrator account is pre-seeded in the database:
+- **Username**: `admin`
+- **Password**: `admin123`
+
+## 📝 Implementation Details
+
+- **Database Helper**: The `DatabaseHelper` class implements the Singleton pattern and handles database initialization, schema versioning, and all SQL operations.
+- **Foreign Keys**: Data integrity is maintained using SQL foreign key constraints with `ON DELETE CASCADE` for enrollments.
+- **Responsive Theme**: The application uses a custom `AppTheme` with a slate/navy seed color and Material 3 components.
+
